@@ -1,0 +1,14 @@
+/target
+
+# Family recordings stay out of git. Only code is committed.
+/tapes/*
+!/tapes/.gitkeep
+*.m4a
+*.mp4
+*.aac
+*.mp3
+*.flac
+*.wav
+*.ogg
+*.partial
+*.zip

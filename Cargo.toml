@@ -1,0 +1,21 @@
+[package]
+name = "tapeclean"
+version = "0.2.0"
+edition = "2021"
+description = "Gentle STFT noise reduction for digitized cassette interviews"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+hound = "3.5"
+nnnoiseless = { version = "0.5.2", default-features = false }
+realfft = "3"
+symphonia = { version = "0.5", features = ["aac", "alac", "isomp4", "mp3"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+# Keep `cargo test` quick; DSP loops are slow without optimization.
+[profile.dev]
+opt-level = 2

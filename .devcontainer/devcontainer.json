@@ -1,0 +1,11 @@
+{
+  "name": "tapeclean",
+  "image": "mcr.microsoft.com/devcontainers/rust:1-bookworm",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  // ffmpeg is the fallback decoder and makes small m4a copies for sharing.
+  // cargo install puts `tapeclean` on the PATH.
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg && cargo install --locked --path .",
+  "customizations": {
+    "vscode": { "extensions": ["rust-lang.rust-analyzer"] }
+  }
+}
